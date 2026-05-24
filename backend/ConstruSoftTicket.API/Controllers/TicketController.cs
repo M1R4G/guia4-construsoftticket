@@ -18,6 +18,7 @@ public class TicketController : ControllerBase
     [HttpPost]
     public IActionResult Crear([FromBody] CreateTicketDto dto)
     {
+<<<<<<< HEAD
         if (!ModelState.IsValid)
         {
             return BadRequest(ModelState);
@@ -29,5 +30,9 @@ public class TicketController : ControllerBase
         {
             mensaje = "Ticket registrado correctamente."
         });
+=======
+        ticketService.CrearTicket(dto);
+        return Ok (new {mensaje = "Ticket registrado correctamente."});
+>>>>>>> 5c77d892771769451cdf2fa3a21de466f35469fc
     }
 }
